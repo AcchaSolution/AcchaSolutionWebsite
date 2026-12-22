@@ -1,8 +1,9 @@
-import { Component } from '@angular/core';
+
+import { Component, inject, PLATFORM_ID } from '@angular/core';
 import { RouterOutlet, Router, NavigationEnd } from '@angular/router';
 import { NavbarComponent } from './navbar/navbar.component';
 import { FooterComponent } from './footer/footer.component';
-import { CommonModule } from '@angular/common';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 
 @Component({
   selector: 'app-root',
@@ -17,17 +18,19 @@ import { CommonModule } from '@angular/common';
 })
 export class AppComponent {
 
+  private platformId = inject(PLATFORM_ID);
+
   constructor(private router: Router) {
 
     this.router.events.subscribe(event => {
 
       if (event instanceof NavigationEnd) {
 
-        // Always move completely to the top after page navigation
-        window.scrollTo(0, 0);
-
-        document.documentElement.scrollTop = 0;
-        document.body.scrollTop = 0;
+        if (isPlatformBrowser(this.platformId)) {
+          window.scrollTo(0, 0);
+          document.documentElement.scrollTop = 0;
+          document.body.scrollTop = 0;
+        }
 
       }
 

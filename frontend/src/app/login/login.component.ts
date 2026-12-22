@@ -2,8 +2,20 @@ import {
   Component,
   OnInit,
   AfterViewInit,
-  inject
+  inject,
+  OnDestroy
 } from '@angular/core';
+
+
+
+import {
+  isPlatformBrowser
+} from '@angular/common';
+
+import {
+  PLATFORM_ID
+} from '@angular/core';
+
 
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -27,8 +39,10 @@ declare var google: any;
   styleUrls: ['./login.component.css']
 })
 export class LoginComponent
-  implements OnInit, AfterViewInit {
+  implements OnInit, AfterViewInit,OnDestroy {
 
+
+private platformId = inject(PLATFORM_ID);
   private authService = inject(AuthService);
   private router = inject(Router);
   private route = inject(ActivatedRoute);
@@ -75,9 +89,24 @@ showSignupPassword = false;
   // =========================================================
 
   ngAfterViewInit(): void {
+      if (!isPlatformBrowser(this.platformId)) {
+    return;
+  }
+
     this.renderGoogleButtonWhenReady();
   }
 
+ngOnDestroy(): void {
+  if (this.googleCheckTimer) {
+    clearInterval(this.googleCheckTimer);
+    this.googleCheckTimer = null;
+  }
+
+  if (this.forgotOtpTimerInterval) {
+    clearInterval(this.forgotOtpTimerInterval);
+    this.forgotOtpTimerInterval = null;
+  }
+}
 
   renderGoogleButtonWhenReady(): void {
 

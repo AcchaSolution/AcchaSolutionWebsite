@@ -197,6 +197,10 @@ export class NavbarComponent implements OnInit {
 
   isPublicUserLoggedIn(): boolean {
 
+    if (typeof localStorage === 'undefined') {
+  return false;
+}
+
     const email =
 
       localStorage
@@ -313,16 +317,16 @@ export class NavbarComponent implements OnInit {
     this.authService.currentUserEmail.subscribe(
       email => {
 
-        const savedName =
-          localStorage
-            .getItem('userName')
-            ?.trim();
+const savedName =
+  typeof localStorage !== 'undefined'
+    ? localStorage.getItem('userName')?.trim()
+    : null;
 
-        const savedEmail =
-          localStorage
-            .getItem('userEmail')
-            ?.trim();
-
+const savedEmail =
+  typeof localStorage !== 'undefined'
+    ? localStorage.getItem('userEmail')?.trim()
+    : null;
+    
 
         if (savedName) {
 

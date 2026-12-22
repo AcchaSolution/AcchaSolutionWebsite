@@ -4,6 +4,8 @@ import { FormsModule } from '@angular/forms';
 import { PropertyService } from '../services/property.service';
 import { Router, RouterModule } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
+import { Title, Meta } from '@angular/platform-browser';
+
 
 @Component({
   selector: 'app-home',
@@ -186,7 +188,9 @@ featuredProperties: any[] = [];
   constructor(
     private propService: PropertyService,
     private router: Router,
-    private http: HttpClient
+    private http: HttpClient,
+     private titleService: Title,
+  private metaService: Meta
   ) {}
 
 
@@ -195,6 +199,13 @@ featuredProperties: any[] = [];
   // ============================================================
 
 ngOnInit(): void {
+
+   this.titleService.setTitle('AcchaSolution | Buy, Rent Property & Home Services in Bengaluru');
+  this.metaService.updateTag({
+    name: 'description',
+    content: 'Find verified flats for sale/rent in Hoodi & Whitefield, Bengaluru. Book deep cleaning, house painting, e-Khata & legal documentation at transparent prices.'
+  });
+  
   this.isLoadingProperties = true;
 
   this.propService.getHomeProperties().subscribe({
@@ -1314,6 +1325,8 @@ viewDetails(property: any): void {
     return;
   }
 
+
+
   const propertyName =
     property.name ||
     property.title ||
@@ -1339,6 +1352,23 @@ viewDetails(property: any): void {
     '➡️ Opening Property Details:',
     slug
   );
+
+    // Use MongoDB ID because property names can be duplicated
+  const propertyId = String(property._id || '').trim();
+
+  if (!/^[a-f\d]{24}$/i.test(propertyId)) {
+    console.error(
+      'Valid MongoDB property ID not found:',
+      property
+    );
+    return;
+  }
+
+  console.log(
+    '➡️ Opening property by unique MongoDB ID:',
+    propertyId
+  );
+
 
   this.router.navigate(
     ['/property-details', slug],
@@ -1503,6 +1533,9 @@ shareProperty(property: any): void {
 
 
 // Wishlist
+
+
+// Wishlist
 toggleWishlist(property: any): void {
 
   const propertyId =
@@ -1511,6 +1544,10 @@ toggleWishlist(property: any): void {
     property?.name;
 
   if (!propertyId) {
+    return;
+  }
+
+  if (typeof localStorage === 'undefined') {
     return;
   }
 
@@ -1535,6 +1572,38 @@ toggleWishlist(property: any): void {
 }
 
 
+// toggleWishlist(property: any): void {
+
+//   const propertyId =
+//     property?._id ||
+//     property?.id ||
+//     property?.name;
+
+//   if (!propertyId) {
+//     return;
+//   }
+
+//   const saved =
+//     JSON.parse(
+//       localStorage.getItem('acchaWishlist') || '[]'
+//     );
+
+//   const index =
+//     saved.indexOf(propertyId);
+
+//   if (index >= 0) {
+//     saved.splice(index, 1);
+//   } else {
+//     saved.push(propertyId);
+//   }
+
+//   localStorage.setItem(
+//     'acchaWishlist',
+//     JSON.stringify(saved)
+//   );
+// }
+
+
 isWishlisted(property: any): boolean {
 
   const propertyId =
@@ -1543,6 +1612,10 @@ isWishlisted(property: any): boolean {
     property?.name;
 
   if (!propertyId) {
+    return false;
+  }
+
+    if (typeof localStorage === 'undefined') {
     return false;
   }
 

@@ -2,7 +2,13 @@ import { HttpInterceptorFn } from '@angular/common/http';
 
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
   // Local storage se JWT token nikalein
-  const token = localStorage.getItem('authToken');
+
+  
+const token =
+  typeof localStorage !== 'undefined'
+    ? localStorage.getItem('authToken')
+    : null;
+
 
   // Agar token milta hai, toh request ke header mein Bearer token jodh dein
   if (token) {

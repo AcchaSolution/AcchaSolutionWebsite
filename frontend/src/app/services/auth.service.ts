@@ -1,5 +1,7 @@
 import { HttpClient } from '@angular/common/http';
-import { Injectable, inject } from '@angular/core';
+import { Injectable, inject, PLATFORM_ID } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+
 import { BehaviorSubject, Observable, tap } from 'rxjs';
 import { enviroment } from '../../enviroments/enviroment';
 
@@ -9,6 +11,15 @@ import { enviroment } from '../../enviroments/enviroment';
 export class AuthService {
 
   private http = inject(HttpClient);
+
+
+
+  private platformId = inject(PLATFORM_ID);
+
+private get isBrowser(): boolean {
+  return isPlatformBrowser(this.platformId);
+}
+
 
   // =========================================================
   // NODE.JS + MONGODB BACKEND
@@ -27,10 +38,12 @@ private forgotPasswordApiUrl =
 
   private loggedInStatus = false;
 
-  private emailSource =
-    new BehaviorSubject<string>(
-      localStorage.getItem('userEmail') || ''
-    );
+private emailSource =
+  new BehaviorSubject<string>(
+    this.isBrowser
+      ? localStorage.getItem('userEmail') || ''
+      : ''
+  );
 
   currentUserEmail =
     this.emailSource.asObservable();
@@ -512,6 +525,11 @@ resetForgotPassword(
 
   isPublicUserLoggedIn(): boolean {
 
+      if (typeof localStorage === 'undefined') {
+    return false;
+  }
+
+
     return (
       localStorage.getItem(
         'publicUserLoggedIn'
@@ -526,6 +544,11 @@ resetForgotPassword(
   // =========================================================
 
   isAdminLoggedIn(): boolean {
+
+      if (typeof localStorage === 'undefined') {
+    return false;
+  }
+
 
     return (
       localStorage.getItem(
@@ -542,6 +565,11 @@ resetForgotPassword(
 
   getToken(): string | null {
 
+      if (typeof localStorage === 'undefined') {
+    return null;
+  }
+
+
     return localStorage.getItem(
       'authToken'
     );
@@ -554,6 +582,11 @@ resetForgotPassword(
   // =========================================================
 
   getUser(): any {
+
+      if (typeof localStorage === 'undefined') {
+    return null;
+  }
+
 
     const user =
       localStorage.getItem('user');
@@ -581,6 +614,11 @@ resetForgotPassword(
 
   getUserEmail(): string {
 
+      if (typeof localStorage === 'undefined') {
+    return '';
+  }
+
+
     return (
       localStorage.getItem(
         'userEmail'
@@ -596,6 +634,11 @@ resetForgotPassword(
 
   getUserName(): string {
 
+      if (typeof localStorage === 'undefined') {
+    return '';
+  }
+
+
     return (
       localStorage.getItem(
         'userName'
@@ -610,6 +653,9 @@ resetForgotPassword(
   // =========================================================
 
   logout(): void {
+
+      if (typeof localStorage !== 'undefined') {
+
 
     localStorage.removeItem(
       'userEmail'
@@ -645,12 +691,16 @@ resetForgotPassword(
     this.loggedInStatus = false;
 
   }
+}
+
 
 
 verifyAdmin(): Observable<any> {
 
   const token =
-    localStorage.getItem('authToken');
+    typeof localStorage !== 'undefined'
+      ? localStorage.getItem('authToken')
+      : null;
 
   return this.http.get<any>(
     `${this.apiUrl}/verify-admin`,
@@ -664,5 +714,22 @@ verifyAdmin(): Observable<any> {
   );
 
 }
+// verifyAdmin(): Observable<any> {
+
+//   const token =
+//     localStorage.getItem('authToken');
+
+//   return this.http.get<any>(
+//     `${this.apiUrl}/verify-admin`,
+//     {
+//       headers: token
+//         ? {
+//             Authorization: `Bearer ${token}`
+//           }
+//         : {}
+//     }
+//   );
+
+// }
 
 }

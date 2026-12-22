@@ -783,3 +783,82 @@ text-align: center;
     transform: rotate(360deg);
   }
 }
+
+
+
+/* =========================================
+   OFFICE ADDRESS & SUPPORT HOURS
+========================================= */
+
+.contact-office-info {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  max-width: 1200px;
+  margin: 60px auto;
+  padding: 0 24px;
+}
+
+.contact-office-info > div {
+  position: relative;
+  padding: 38px 35px;
+  background: #ffffff;
+  border: 1px solid #eeeeee;
+  border-radius: 18px;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.045);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.contact-office-info > div:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.08);
+}
+
+.contact-office-info span {
+  display: inline-block;
+  margin-bottom: 16px;
+  color: #b71c1c;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.contact-office-info h2 {
+  margin: 0 0 14px;
+  color: #222222;
+  font-size: clamp(23px, 3vw, 32px);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.contact-office-info p {
+  margin: 9px 0 0;
+  color: #626262;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.contact-office-info strong {
+  color: #222222;
+  font-weight: 700;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 768px) {
+  .contact-office-info {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    margin: 35px auto;
+    padding: 0 18px;
+  }
+
+  .contact-office-info > div {
+    padding: 28px 24px;
+    border-radius: 14px;
+  }
+
+  .contact-office-info p {
+    font-size: 14px;
+  }
+}

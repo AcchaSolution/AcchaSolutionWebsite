@@ -2981,3 +2981,529 @@
   }
 
 }
+
+
+/* =========================================================
+   🎯 PAGE 4 SEO: RATE CARD & FAQS (RED + WHITE THEME)
+========================================================= */
+
+.kb-pricing-faq-section {
+  background: #FFF9F9;
+  padding: 56px 20px;
+  border-top: 1px solid rgba(183, 28, 28, 0.14);
+}
+
+.kb-pf-container {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.kb-pf-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.kb-pf-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  color: #B71C1C;
+  background: #FFFFFF;
+  border: 1px solid rgba(183, 28, 28, 0.2);
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.kb-pf-header h2 {
+  font-size: 26px;
+  font-weight: 800;
+  color: #1e293b;
+  margin: 0 0 6px;
+}
+
+.kb-pf-header p {
+  font-size: 14px;
+  color: #64748b;
+  margin: 0;
+}
+
+.kb-rate-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+.kb-rate-card {
+  background: #FFFFFF;
+  border: 1px solid rgba(183, 28, 28, 0.16);
+  border-radius: 16px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 8px 22px rgba(183, 28, 28, 0.05);
+}
+
+.kb-rate-card.featured-rate {
+  border: 2px solid #B71C1C;
+  box-shadow: 0 12px 28px rgba(183, 28, 28, 0.12);
+}
+
+.rate-tag {
+  display: inline-block;
+  width: fit-content;
+  font-size: 10px;
+  font-weight: 800;
+  color: #FFFFFF;
+  background: #B71C1C;
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.kb-rate-card h3 {
+  font-size: 18px;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0 0 8px;
+}
+
+.rate-price {
+  font-size: 28px;
+  font-weight: 800;
+  color: #B71C1C;
+  margin-bottom: 14px;
+}
+
+.rate-price span {
+  font-size: 13px;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.kb-rate-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13px;
+  color: #334155;
+}
+
+.rate-book-btn {
+  display: block;
+  text-align: center;
+  padding: 11px 16px;
+  border-radius: 10px;
+  background: #B71C1C;
+  color: #FFFFFF !important;
+  font-weight: 700;
+  font-size: 13.5px;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.rate-book-btn:hover {
+  background: #8E0000;
+}
+
+.kb-faq-box {
+  background: #FFFFFF;
+  border: 1px solid rgba(183, 28, 28, 0.16);
+  border-radius: 16px;
+  padding: 26px;
+}
+
+.kb-faq-box h3 {
+  font-size: 19px;
+  font-weight: 800;
+  color: #B71C1C;
+  margin: 0 0 16px;
+}
+
+.kb-faq-item {
+  padding: 12px 0;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.kb-faq-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.kb-faq-item strong {
+  display: block;
+  font-size: 14px;
+  color: #0f172a;
+  margin-bottom: 4px;
+}
+
+.kb-faq-item p {
+  font-size: 13px;
+  color: #475569;
+  margin: 0;
+  line-height: 1.6;
+}
+
+@media (max-width: 900px) {
+  .kb-rate-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* =========================================================
+   🔴⚪ WHITE & CRIMSON RED BUTTON + BOOKING MODAL THEME
+========================================================= */
+
+.kb-modern-main-btn {
+  background: #B71C1C !important;
+  color: #FFFFFF !important;
+  border: 2px solid #B71C1C !important;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: inherit;
+  transition: all 0.25s ease;
+}
+
+.kb-modern-main-btn:hover {
+  background: #8E0000 !important;
+  border-color: #8E0000 !important;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(183, 28, 28, 0.25);
+}
+
+
+.kb-kitchen-btn {
+  background: #B71C1C !important;
+  color: #FFFFFF !important;
+  border: 2px solid #B71C1C !important;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: inherit;
+  transition: all 0.25s ease;
+}
+
+.kb-kitchen-btn:hover {
+  background: #8E0000 !important;
+  border-color: #8E0000 !important;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(183, 28, 28, 0.25);
+}
+
+
+.kb-bath-btn {
+  background: #B71C1C !important;
+  color: #FFFFFF !important;
+  border: 2px solid #B71C1C !important;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: inherit;
+  transition: all 0.25s ease;
+}
+
+.kb-bath-btn:hover {
+  background: #8E0000 !important;
+  border-color: #8E0000 !important;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(183, 28, 28, 0.25);
+}
+
+
+.kb-chimney-link {
+  background: #B71C1C !important;
+  color: #FFFFFF !important;
+  border: 2px solid #B71C1C !important;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: inherit;
+  transition: all 0.25s ease;
+}
+
+.kb-chimney-link:hover {
+  background: #8E0000 !important;
+  border-color: #8E0000 !important;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(183, 28, 28, 0.25);
+}
+
+
+.kb-sink-btn {
+  background: #B71C1C !important;
+  color: #FFFFFF !important;
+  border: 2px solid #B71C1C !important;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: inherit;
+  transition: all 0.25s ease;
+}
+
+.kb-sink-btn:hover {
+  background: #8E0000 !important;
+  border-color: #8E0000 !important;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(183, 28, 28, 0.25);
+}
+
+
+.kb-tile-btn {
+  background: #B71C1C !important;
+  color: #FFFFFF !important;
+  border: 2px solid #B71C1C !important;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: inherit;
+  transition: all 0.25s ease;
+}
+
+.kb-tile-btn:hover {
+  background: #8E0000 !important;
+  border-color: #8E0000 !important;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(183, 28, 28, 0.25);
+}
+
+
+/* =========================================================
+   🔴⚪ WHITE & CRIMSON RED PAGE OVERRIDES + BOOKING MODAL
+========================================================= */
+
+.kb-modern-hero,
+.kb-kitchen-modern,
+.kb-bath-modern,
+.kb-chimney-modern,
+.kb-sink-modern,
+.kb-reviews-section {
+  background: #FFFFFF !important;
+  color: #1e293b !important;
+}
+
+.kb-eyebrow,
+.kb-section-number,
+.kb-bath-topline,
+.kb-chimney-index,
+.kb-sink-heading > span,
+.kb-reviews-label {
+  color: #B71C1C !important;
+}
+
+.kb-modern-copy h1 span,
+.kb-kitchen-content h2 em,
+.kb-bath-content h2 em,
+.kb-chimney-heading h2 em,
+.kb-sink-heading h2 em,
+.kb-reviews-title h2 em {
+  color: #B71C1C !important;
+}
+
+.kb-kitchen-image-tag,
+.kb-bath-label,
+.kb-chimney-image-caption,
+.kb-sink-badge,
+.kb-review-avatar {
+  background: #B71C1C !important;
+  color: #FFFFFF !important;
+}
+
+.kb-modern-text-btn {
+  color: #B71C1C !important;
+  border-color: #B71C1C !important;
+}
+
+.kb-modern-text-btn:hover {
+  background: #FFF5F5 !important;
+}
+
+/* =========================================================
+   BOOKING POPUP MODAL CSS
+========================================================= */
+
+.kb-booking-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(4px);
+  z-index: 999999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.kb-booking-modal {
+  background: #FFFFFF;
+  border: 2px solid #B71C1C;
+  border-radius: 18px;
+  width: 100%;
+  max-width: 440px;
+  padding: 24px;
+  box-shadow: 0 20px 50px rgba(183, 28, 28, 0.25);
+  animation: modalPopIn 0.22s ease-out;
+}
+
+@keyframes modalPopIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.kb-modal-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #f1f5f9;
+  margin-bottom: 16px;
+}
+
+.kb-modal-badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  color: #B71C1C;
+  background: #FFF5F5;
+  border: 1px solid rgba(183, 28, 28, 0.2);
+  padding: 3px 9px;
+  border-radius: 999px;
+  margin-bottom: 6px;
+}
+
+.kb-modal-top h3 {
+  font-size: 19px;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0 0 4px;
+}
+
+.kb-modal-price {
+  font-size: 13px;
+  color: #475569;
+  margin: 0;
+}
+
+.kb-modal-price strong {
+  color: #B71C1C;
+  font-size: 15px;
+}
+
+.kb-modal-close {
+  background: #FFF5F5;
+  border: 1px solid rgba(183, 28, 28, 0.2);
+  color: #B71C1C;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.kb-modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.kb-modal-form label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #334155;
+  margin-bottom: -4px;
+}
+
+.kb-modal-form input,
+.kb-modal-form select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  font-size: 13.5px;
+  color: #0f172a;
+  background: #FFFFFF;
+  outline: none;
+}
+
+.kb-modal-form input:focus,
+.kb-modal-form select:focus {
+  border-color: #B71C1C;
+  box-shadow: 0 0 0 3px rgba(183, 28, 28, 0.1);
+}
+
+.kb-confirm-btn {
+  margin-top: 8px;
+  width: 100%;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 10px;
+  background: #B71C1C;
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background 0.2s ease;
+}
+
+.kb-confirm-btn:hover {
+  background: #8E0000;
+}
+
+.kb-modal-success {
+  text-align: center;
+  padding: 12px 0 4px;
+}
+
+.success-check {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #25D366;
+  color: #FFFFFF;
+  font-size: 26px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 12px;
+}
+
+.kb-modal-success h4 {
+  font-size: 18px;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0 0 6px;
+}
+
+.kb-modal-success p {
+  font-size: 13px;
+  color: #475569;
+  line-height: 1.6;
+  margin: 0 0 14px;
+}

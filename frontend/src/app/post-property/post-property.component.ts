@@ -12,7 +12,7 @@ import { PropertyService } from '../services/property.service';
 import { CommonModule } from '@angular/common';
 import { SharedService } from '../services/shared.service';
 import Swal from 'sweetalert2';
-import { Auth, user } from '@angular/fire/auth';
+// import { Auth, user } from '@angular/fire/auth';
 
 @Component({
   selector: 'app-post-property',
@@ -27,10 +27,10 @@ import { Auth, user } from '@angular/fire/auth';
 })
 export class PostPropertyComponent implements OnInit {
 
-  private auth = inject(Auth);
+  // private auth = inject(Auth);
 
-  // Observable that tells whether the Firebase user is logged in
-  user$ = user(this.auth);
+  // // Observable that tells whether the Firebase user is logged in
+  // user$ = user(this.auth);
 
   propertyForm: FormGroup;
 

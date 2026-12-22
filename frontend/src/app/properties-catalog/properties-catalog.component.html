@@ -5,6 +5,31 @@
     <p>Discover {{ filteredProperties.length }} verified luxury projects listed across top premium locations</p>
   </div>
 
+
+    <!-- ============================================================
+     📍 SEO AREA CHIPS & LEGAL / MOVE-IN INFO (SALE & RENT)
+     ============================================================ -->
+  <div class="catalog-seo-strip">
+    <div class="area-chips-row">
+      <span class="area-label">Prime Locations:</span>
+      <span class="area-chip">Hoodi</span>
+      <span class="area-chip">Whitefield</span>
+      <span class="area-chip">KR Puram</span>
+      <span class="area-chip">Marathahalli</span>
+    </div>
+
+    <!-- Sale Mode Info (PDF Page 2) -->
+    <div class="mode-info-banner" *ngIf="currentMode === 'Sale'">
+<span><i class="bi bi-patch-check-fill"></i> A-Khata &amp; e-Khata Assistance Available</span>      <span><i class="bi bi-bank2"></i> Home Loan &amp; Legal Documentation Assistance</span>
+    </div>
+
+    <!-- Rent Mode Info (PDF Page 3) -->
+    <div class="mode-info-banner" *ngIf="currentMode === 'Rent'">
+      <span><i class="bi bi-building-check"></i> Gated Society &amp; Zero-Brokerage Rentals</span>
+      <span><i class="bi bi-stars"></i> Move-In Ready Combo: Deep Cleaning + Touch-Up Painting + Digital Rent Agreement</span>
+    </div>
+  </div>
+
   <!-- ============================================================
      ⏳ PROPERTY LOADING
      ============================================================ -->
@@ -44,18 +69,18 @@
   [src]="
     (
       item.gallery?.[0]?.url ||
-      'assets/placeholder.jpg'
+      'assets/placeholder.webp'
     ).includes('res.cloudinary.com')
       ? (
           item.gallery?.[0]?.url ||
-          'assets/placeholder.jpg'
+          'assets/placeholder.webp'
         ).replace(
           '/upload/',
           '/upload/f_webp,q_auto,w_600/'
         )
       : (
           item.gallery?.[0]?.url ||
-          'assets/placeholder.jpg'
+          'assets/placeholder.webp'
         )
   "
   [alt]="item.name || 'AcchaSolution Property Image'"
@@ -65,14 +90,13 @@
   decoding="async"
 >
 
-<span class="luxury-badge-tag">✨ Verified On Site</span>
+<span class="luxury-badge-tag">✨ Property Listing</span>
       </div>
 
       <div class="card-content-middle-frame">
         <div class="card-title-row">
           <h3>{{ item.bhk }} Flat for {{ item.type }} in {{ item.name || 'Premium Residency' }}</h3>
-          <p class="location-marker">📍 {{ item.location || 'Whitefield, Bengaluru' }}</p>
-        </div>
+<p class="location-marker">📍 {{ item.location || item.locality || item.city || 'Location not specified' }}</p>        </div>
 
         <div class="luxury-specs-badge-grid">
           <div class="spec-icon-box">
@@ -87,16 +111,14 @@
             <span class="spec-emoji">📐</span>
             <div class="spec-meta">
               <label>SUPER AREA</label>
-              <strong>{{ item.area || '1800' }} Sq.Ft</strong>
-            </div>
+<strong>{{ item.area ? (item.area + ' Sq.Ft') : 'Area not specified' }}</strong>            </div>
           </div>
 
           <div class="spec-icon-box">
             <span class="spec-emoji">🔑</span>
             <div class="spec-meta">
               <label>STATUS</label>
-              <strong>Ready To Move</strong>
-            </div>
+<strong>{{ item.possession || item.status || 'Status not specified' }}</strong>            </div>
           </div>
         </div>
 
@@ -108,7 +130,7 @@
       <div class="card-pricing-right-frame">
         <div class="price-calculator-block">
           <h2 class="premium-price-text">{{ formatPrice(item.price) }}</h2>
-          <span class="price-per-sqft">Market Verified Premium Rate</span>
+          <span class="price-per-sqft">Listed Price</span>
         </div>
 
         <div class="action-buttons-stack">
@@ -161,11 +183,19 @@ type="button"
   *ngIf="!isLoading && filteredProperties.length === 0"
   class="luxury-empty-state-card"
 >
-
-<span class="empty-monument-icon">🏰</span>
-    <h3>No verified assets listed currently</h3>
-    <p>Please update your search filters from the master dashboard or console dashboard controls.</p>
-  </div>
+  <span class="empty-monument-icon">🏠</span>
+  <h3>New Verified Properties Updating Soon</h3>
+  <p>
+    Looking for a verified flat or property in Hoodi, Whitefield, KR Puram, or Marathahalli?
+    Message our local Bengaluru desk for off-market direct owner options.
+  </p>
+  <a
+href="https://wa.me/919304751016?text=Hello%20AcchaSolution,%20I%20am%20looking%20for%20a%20property%20in%20Bengaluru."    target="_blank"
+    rel="noopener noreferrer"
+    class="btn-empty-whatsapp"
+  >
+    <i class="bi bi-whatsapp"></i> Get Off-Market Options on WhatsApp
+  </a>
 </div>
 
 <div class="luxury-modal-overlay" *ngIf="isModalOpen" (click)="closeContactModal()">

@@ -2,7 +2,8 @@ import {
   Component,
   OnInit,
   AfterViewInit,
-  OnDestroy
+  OnDestroy,
+  inject
 } from '@angular/core';
 
 import {
@@ -19,6 +20,17 @@ import {
 import {
   PropertyService
 } from '../services/property.service';
+
+
+import {
+  isPlatformBrowser
+} from '@angular/common';
+
+import {
+  PLATFORM_ID
+} from '@angular/core';
+
+
 
 import {
   ActivatedRoute,
@@ -66,7 +78,7 @@ export class PropertyComponent
   // =========================================================
 
   propertyForm!: FormGroup;
-
+private platformId = inject(PLATFORM_ID);
 
   // =========================================================
   // EDIT MODE
@@ -885,23 +897,18 @@ export class PropertyComponent
   // AFTER VIEW INIT
   // =========================================================
 
-  ngAfterViewInit(): void {
+ngAfterViewInit(): void {
 
-    setTimeout(
-      () => {
-
-        this.initSmartMap();
-
-        this.initQuill();
-
-      },
-
-      200
-    );
-
+  if (!isPlatformBrowser(this.platformId)) {
+    return;
   }
 
+  setTimeout(() => {
+    this.initSmartMap();
+    this.initQuill();
+  }, 200);
 
+}
   // =========================================================
   // QUILL
   // =========================================================

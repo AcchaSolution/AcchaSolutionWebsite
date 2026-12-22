@@ -1,12 +1,10 @@
+
 <!-- =========================================
      PAGE 2 — MODERN KITCHEN & BATHROOM HERO
 ========================================= -->
 
 <section class="kb-modern-hero">
-
-  <div class="kb-hero-number">
-    02
-  </div>
+  <div class="kb-hero-number">02</div>
 
   <div class="kb-modern-hero-inner">
 
@@ -19,9 +17,8 @@
       </div>
 
       <h1>
-        Deep clean.
-        <br>
-        <span>Beautifully.</span>
+        Kitchen &amp; Bathroom Deep Cleaning in Bengaluru
+        <span>Deep clean. Beautifully.</span>
       </h1>
 
       <p>
@@ -31,10 +28,12 @@
 
       <div class="kb-modern-actions">
 
-        <a routerLink="/contact" class="kb-modern-main-btn">
+        <button type="button"
+          (click)="openBooking('Kitchen & Bathroom Deep Cleaning', 'Starting ₹499')"
+          class="kb-modern-main-btn">
           Book a Service
           <span>↗</span>
-        </a>
+        </button>
 
         <a href="#kb-services" class="kb-modern-text-btn">
           Explore cleaning
@@ -58,23 +57,20 @@
         </div>
 
       </div>
-
     </div>
-
 
     <!-- RIGHT -->
     <div class="kb-modern-visual">
 
       <div class="kb-image-frame">
-
         <img
           src="/images/Kitchenbath/hero_2.webp"
           width="2048"
           height="1365"
           fetchpriority="high"
           loading="eager"
-          alt="Premium kitchen and bathroom cleaning">
-
+          decoding="async"
+          alt="Kitchen and bathroom deep cleaning service in Bengaluru">
       </div>
 
       <div class="kb-image-label">
@@ -89,7 +85,6 @@
     </div>
 
   </div>
-
 </section>
 
 
@@ -101,7 +96,6 @@
 
   <div class="kb-kitchen-wrap">
 
-    <!-- IMAGE -->
     <div class="kb-kitchen-image">
 
       <img
@@ -109,7 +103,8 @@
         width="2048"
         height="1366"
         loading="lazy"
-        alt="Professional kitchen deep cleaning">
+        decoding="async"
+        alt="Professional kitchen deep cleaning in Bengaluru">
 
       <div class="kb-kitchen-image-tag">
         KITCHEN CARE
@@ -117,8 +112,6 @@
 
     </div>
 
-
-    <!-- CONTENT -->
     <div class="kb-kitchen-content">
 
       <span class="kb-section-number">01 / KITCHEN</span>
@@ -130,20 +123,19 @@
       </h2>
 
       <p>
-        From stubborn grease to hidden dirt, our detailed kitchen
-        cleaning process brings back freshness, hygiene and shine
-        to the heart of your home.
+        Our kitchen deep cleaning service focuses on removing
+        grease and everyday dirt from chimney mesh filters,
+        wall tiles, countertops, cabinets and sink areas.
+        We use suitable cleaning products and detailed cleaning
+        methods to help maintain a cleaner cooking space.
       </p>
-
-
-      <!-- CLEANING DETAILS -->
 
       <div class="kb-cleaning-list">
 
         <div class="kb-cleaning-row">
           <span>01</span>
           <div>
-            <h3>Chimney & Exhaust</h3>
+            <h3>Chimney &amp; Exhaust</h3>
             <p>Grease and oil buildup removal.</p>
           </div>
           <b>↗</b>
@@ -152,8 +144,8 @@
         <div class="kb-cleaning-row">
           <span>02</span>
           <div>
-            <h3>Cabinets & Surfaces</h3>
-            <p>Detailed cleaning of visible and hidden areas.</p>
+            <h3>Cabinets &amp; Surfaces</h3>
+            <p>Detailed cleaning of accessible areas.</p>
           </div>
           <b>↗</b>
         </div>
@@ -161,24 +153,24 @@
         <div class="kb-cleaning-row">
           <span>03</span>
           <div>
-            <h3>Sink & Countertop</h3>
-            <p>Stain removal and hygienic sanitization.</p>
+            <h3>Sink &amp; Countertop</h3>
+            <p>Stain removal and surface cleaning.</p>
           </div>
           <b>↗</b>
         </div>
 
       </div>
 
-
-      <a routerLink="/contact" class="kb-kitchen-btn">
+      <button type="button"
+        (click)="openBooking('Kitchen Deep Cleaning', '₹999')"
+        class="kb-kitchen-btn">
         Book Kitchen Cleaning
         <span>↗</span>
-      </a>
+      </button>
 
     </div>
 
   </div>
-
 </section>
 
 
@@ -193,7 +185,6 @@
   <div class="kb-bath-wrap">
 
     <!-- LEFT CONTENT -->
-
     <div class="kb-bath-content">
 
       <div class="kb-bath-topline">
@@ -209,122 +200,82 @@
       </h2>
 
       <p class="kb-bath-intro">
-        Hard water marks, soap residue, stains and hidden bacteria
-        don't stand a chance against our detailed bathroom cleaning
-        process.
+        Bathroom deep cleaning helps remove everyday dirt,
+        soap residue and suitable hard-water deposits from
+        glass partitions, taps, tiles, washbasins and other
+        accessible bathroom surfaces.
       </p>
-
-
-      <!-- SERVICE MENU -->
 
       <div class="kb-bath-services">
 
         <div class="kb-bath-service active">
-
-          <div class="kb-bath-icon">
-            01
-          </div>
-
+          <div class="kb-bath-icon">01</div>
           <div class="kb-bath-service-text">
             <h3>Shower Area</h3>
-            <p>Hard water & soap residue removal</p>
+            <p>Hard-water and soap residue cleaning.</p>
           </div>
-
           <span>↗</span>
-
         </div>
 
-
         <div class="kb-bath-service">
-
-          <div class="kb-bath-icon">
-            02
-          </div>
-
+          <div class="kb-bath-icon">02</div>
           <div class="kb-bath-service-text">
             <h3>Toilet Sanitization</h3>
-            <p>Deep hygiene treatment</p>
+            <p>Detailed toilet cleaning and hygiene care.</p>
           </div>
-
           <span>↗</span>
-
         </div>
 
-
         <div class="kb-bath-service">
-
-          <div class="kb-bath-icon">
-            03
-          </div>
-
+          <div class="kb-bath-icon">03</div>
           <div class="kb-bath-service-text">
-            <h3>Mirror & Fixtures</h3>
-            <p>Streak-free polishing</p>
+            <h3>Mirror &amp; Fixtures</h3>
+            <p>Streak-free mirror and fixture cleaning.</p>
           </div>
-
           <span>↗</span>
-
         </div>
 
-
         <div class="kb-bath-service">
-
-          <div class="kb-bath-icon">
-            04
-          </div>
-
+          <div class="kb-bath-icon">04</div>
           <div class="kb-bath-service-text">
-            <h3>Floor & Tiles</h3>
-            <p>Deep stain and grout cleaning</p>
+            <h3>Floor &amp; Tiles</h3>
+            <p>Tile, grout and floor cleaning.</p>
           </div>
-
           <span>↗</span>
-
         </div>
 
       </div>
 
-
-      <a routerLink="/contact" class="kb-bath-btn">
+      <button type="button"
+        (click)="openBooking('Bathroom Deep Cleaning', '₹499')"
+        class="kb-bath-btn">
         Book Bathroom Cleaning
         <span>↗</span>
-      </a>
+      </button>
 
     </div>
 
-
     <!-- RIGHT VISUAL -->
-
     <div class="kb-bath-visual">
 
       <div class="kb-bath-image">
-
         <img
           src="/images/Kitchenbath/bathroom_1.webp"
           width="2048"
           height="1365"
           loading="lazy"
-          alt="Professional bathroom deep cleaning">
-
+          decoding="async"
+          alt="Professional bathroom deep cleaning service in Bengaluru">
       </div>
 
-
-      <!-- FLOATING LABEL -->
-
       <div class="kb-bath-label">
-
         <span>DEEP CLEAN</span>
-
         <strong>
           Freshness
           <br>
           restored.
         </strong>
-
       </div>
-
-
-      <!-- VERTICAL TEXT -->
 
       <div class="kb-bath-vertical">
         ACCHASOLUTION · HOME CARE · 2026
@@ -333,19 +284,16 @@
     </div>
 
   </div>
-
 </section>
 
 
 <!-- =========================================
-     CHIMNEY DEEP CLEANING — STEP 4
+     CHIMNEY DEEP CLEANING
 ========================================= -->
 
 <section class="kb-chimney-modern">
 
   <div class="kb-chimney-wrap">
-
-    <!-- TOP INTRO -->
 
     <div class="kb-chimney-heading">
 
@@ -363,9 +311,6 @@
 
     </div>
 
-
-    <!-- MAIN IMAGE -->
-
     <div class="kb-chimney-visual">
 
       <img
@@ -373,7 +318,8 @@
         width="2048"
         height="1365"
         loading="lazy"
-        alt="Professional kitchen chimney cleaning">
+        decoding="async"
+        alt="Kitchen chimney and exhaust deep cleaning">
 
       <div class="kb-chimney-image-caption">
         <span>DEEP DEGREASING</span>
@@ -382,111 +328,91 @@
 
     </div>
 
-
-    <!-- BOTTOM CONTENT -->
-
     <div class="kb-chimney-bottom">
 
       <div class="kb-chimney-description">
 
         <p>
-          Grease and oil slowly reduce chimney performance.
-          Our professional deep-cleaning process removes stubborn
-          buildup and helps restore a cleaner, fresher kitchen.
+          Grease and oil buildup can affect chimney performance
+          over time. Our chimney cleaning service focuses on
+          removing accumulated grease from accessible surfaces
+          and filters to help maintain a cleaner kitchen.
         </p>
 
-        <a routerLink="/contact" class="kb-chimney-link">
+        <button type="button"
+          (click)="openBooking('Chimney Deep Degreasing', '₹699')"
+          class="kb-chimney-link">
           Book Chimney Cleaning
           <span>↗</span>
-        </a>
+        </button>
 
       </div>
-
-
-      <!-- FEATURES -->
 
       <div class="kb-chimney-features">
 
         <div class="kb-chimney-feature">
-
           <span>01</span>
-
           <div>
             <h3>Grease Removal</h3>
-            <p>Deep degreasing treatment.</p>
+            <p>Detailed grease cleaning treatment.</p>
           </div>
-
         </div>
 
-
         <div class="kb-chimney-feature">
-
           <span>02</span>
-
           <div>
             <h3>Filter Cleaning</h3>
-            <p>Detailed filter maintenance.</p>
+            <p>Cleaning of accessible chimney filters.</p>
           </div>
-
         </div>
 
-
         <div class="kb-chimney-feature">
-
           <span>03</span>
-
           <div>
-            <h3>Smoke Flow</h3>
-            <p>Cleaner and smoother operation.</p>
+            <h3>Chimney Maintenance</h3>
+            <p>Cleaning to support regular maintenance.</p>
           </div>
-
         </div>
 
       </div>
 
     </div>
 
-
-    <!-- STAT STRIP -->
-
     <div class="kb-chimney-stats">
 
       <div>
-        <strong>99%</strong>
-        <span>GREASE REMOVAL</span>
+        <strong>01</strong>
+        <span>GREASE CLEANING</span>
       </div>
 
       <div>
-        <strong>5000+</strong>
-        <span>KITCHENS CLEANED</span>
+        <strong>02</strong>
+        <span>FILTER CARE</span>
       </div>
 
       <div>
-        <strong>2 HR</strong>
-        <span>AVERAGE SERVICE</span>
+        <strong>03</strong>
+        <span>DETAILED SERVICE</span>
       </div>
 
       <div>
-        <strong>100%</strong>
-        <span>SAFE PROCESS</span>
+        <strong>04</strong>
+        <span>KITCHEN CARE</span>
       </div>
 
     </div>
 
   </div>
-
 </section>
 
 
 <!-- =========================================
-     SINK CLEANING — STEP 5
+     SINK CLEANING
 ========================================= -->
 
 <section class="kb-sink-modern">
 
   <div class="kb-sink-wrap">
-
-    <!-- LEFT VISUAL -->
 
     <div class="kb-sink-visual">
 
@@ -497,7 +423,8 @@
           width="2048"
           height="1365"
           loading="lazy"
-          alt="Professional kitchen sink cleaning">
+          decoding="async"
+          alt="Professional kitchen sink deep cleaning">
 
       </div>
 
@@ -505,7 +432,7 @@
 
       <div class="kb-sink-badge">
         <span>HYGIENE</span>
-        <strong>100%</strong>
+        <strong>CARE</strong>
       </div>
 
       <div class="kb-sink-caption">
@@ -513,9 +440,6 @@
       </div>
 
     </div>
-
-
-    <!-- RIGHT CONTENT -->
 
     <div class="kb-sink-content">
 
@@ -530,107 +454,72 @@
         </h2>
 
         <p>
-          Your kitchen sink handles everything from daily cooking
-          to food preparation. We give it the deep clean it deserves.
+          Your kitchen sink handles daily cooking and food
+          preparation. Our sink cleaning service focuses on
+          removing dirt, stains and residue from the sink
+          and surrounding surfaces.
         </p>
 
       </div>
 
-
-      <!-- PROCESS -->
-
       <div class="kb-sink-process">
 
         <div class="kb-sink-step">
-
-          <div class="kb-sink-step-number">
-            01
-          </div>
-
+          <div class="kb-sink-step-number">01</div>
           <div class="kb-sink-step-line"></div>
-
           <div class="kb-sink-step-content">
-
             <h3>Drain Cleaning</h3>
-
             <p>
-              Remove dirt, buildup and unwanted residue
-              from the drain area.
+              Remove dirt and accumulated residue from
+              accessible drain areas.
             </p>
-
           </div>
-
         </div>
 
-
         <div class="kb-sink-step">
-
-          <div class="kb-sink-step-number">
-            02
-          </div>
-
+          <div class="kb-sink-step-number">02</div>
           <div class="kb-sink-step-line"></div>
-
           <div class="kb-sink-step-content">
-
             <h3>Stain Removal</h3>
-
             <p>
-              Treat hard-water marks, rust and stubborn
+              Clean suitable hard-water marks and
               surface stains.
             </p>
-
           </div>
-
         </div>
 
-
         <div class="kb-sink-step">
-
-          <div class="kb-sink-step-number">
-            03
-          </div>
-
+          <div class="kb-sink-step-number">03</div>
           <div class="kb-sink-step-line"></div>
-
           <div class="kb-sink-step-content">
-
-            <h3>Deep Sanitization</h3>
-
+            <h3>Surface Sanitization</h3>
             <p>
-              Finish with a detailed hygienic treatment
-              for a fresh, clean surface.
+              Finish with suitable surface cleaning
+              and hygiene treatment.
             </p>
-
           </div>
-
         </div>
 
       </div>
 
-
-      <a routerLink="/contact" class="kb-sink-btn">
-
+      <button type="button"
+        (click)="openBooking('Kitchen Sink Deep Sanitization', '₹399')"
+        class="kb-sink-btn">
         Book Sink Cleaning
-
         <span>↗</span>
-
-      </a>
+      </button>
 
     </div>
 
   </div>
-
 </section>
 
 
 <!-- =========================================
-     TILE & GROUT CLEANING — STEP 6
+     TILE & GROUT CLEANING
 ========================================= -->
 
 <section class="kb-tile-modern">
-
-  <!-- BACKGROUND IMAGE -->
 
   <div class="kb-tile-image">
 
@@ -639,27 +528,19 @@
       width="2048"
       height="1365"
       loading="lazy"
-      alt="Professional kitchen and bathroom tile cleaning">
+      decoding="async"
+      alt="Kitchen and bathroom tile and grout deep cleaning">
 
   </div>
 
-
-  <!-- DARK GRADIENT -->
-
   <div class="kb-tile-gradient"></div>
-
 
   <div class="kb-tile-wrap">
 
-    <!-- SMALL TOP LABEL -->
-
     <div class="kb-tile-label">
       <span>05</span>
-      TILE & GROUT CARE
+      TILE &amp; GROUT CARE
     </div>
-
-
-    <!-- MAIN TEXT -->
 
     <div class="kb-tile-main">
 
@@ -671,25 +552,19 @@
 
       <p>
         Deep-set dirt, grout discoloration and hard-water marks
-        can make beautiful tiles look tired. Our detailed cleaning
-        process brings back a cleaner and fresher finish.
+        can make beautiful tiles look tired. Our detailed tile
+        cleaning process helps remove accumulated dirt and
+        restore a cleaner, fresher appearance.
       </p>
 
     </div>
 
-
-    <!-- FLOATING INFO PANEL -->
-
     <div class="kb-tile-panel">
 
       <div class="kb-tile-panel-top">
-
         <span>WHAT WE CLEAN</span>
-
         <strong>01 — 04</strong>
-
       </div>
-
 
       <div class="kb-tile-services">
 
@@ -700,49 +575,48 @@
 
         <div>
           <span>02</span>
-          <p>Hard Water Removal</p>
+          <p>Hard Water Mark Cleaning</p>
         </div>
 
         <div>
           <span>03</span>
-          <p>Anti-Bacterial Wash</p>
+          <p>Tile Surface Cleaning</p>
         </div>
 
         <div>
           <span>04</span>
-          <p>Surface Shine Finish</p>
+          <p>Surface Finish</p>
         </div>
 
       </div>
 
-
-      <a routerLink="/contact" class="kb-tile-btn">
+      <button type="button"
+        (click)="openBooking('Tile & Grout Deep Cleaning', '₹799')"
+        class="kb-tile-btn">
         Schedule Tile Cleaning
         <span>↗</span>
-      </a>
+      </button>
 
     </div>
 
   </div>
-
 </section>
 
 
 <!-- =========================================
-     CUSTOMER REVIEWS — STEP 7
+     SERVICE HIGHLIGHTS
+     Replaces unverified customer testimonials.
 ========================================= -->
 
 <section class="kb-reviews-section">
 
   <div class="kb-reviews-wrap">
 
-    <!-- HEADER -->
-
     <div class="kb-reviews-header">
 
       <div class="kb-reviews-label">
         <span>06</span>
-        CUSTOMER STORIES
+        OUR SERVICE APPROACH
       </div>
 
       <div class="kb-reviews-title">
@@ -750,188 +624,498 @@
         <h2>
           Clean spaces.
           <br>
-          <em>Happy homes.</em>
+          <em>Better homes.</em>
         </h2>
 
         <p>
-          Real experiences from customers who trusted our
-          professional cleaning team.
+          Explore our kitchen and bathroom cleaning services
+          designed around everyday home care requirements.
         </p>
 
       </div>
 
     </div>
 
-
-    <!-- REVIEWS -->
-
     <div class="kb-reviews-grid">
-
-      <!-- REVIEW 1 -->
 
       <article class="kb-review review-large">
 
         <div class="kb-review-top">
-
           <span class="kb-review-number">01</span>
-
-          <span class="kb-review-stars">
-            ★★★★★
-          </span>
-
         </div>
 
         <blockquote>
-          “The kitchen looks completely different.
-          The grease and stains were removed beautifully.
-          Very professional service.”
-        </blockquote>
+  We focus on the areas that matter during everyday cooking,
+  with attention to accessible surfaces and practical cleaning needs.
+</blockquote>
+
 
         <div class="kb-review-author">
-
-          <div class="kb-review-avatar">
-            SK
-          </div>
-
+          <div class="kb-review-avatar">01</div>
           <div>
-            <strong>Shweta K.</strong>
+            <strong>Kitchen Care</strong>
             <span>Kitchen Deep Cleaning</span>
           </div>
-
         </div>
 
       </article>
-
-
-      <!-- REVIEW 2 -->
 
       <article class="kb-review">
 
         <div class="kb-review-top">
-
           <span class="kb-review-number">02</span>
-
-          <span class="kb-review-stars">
-            ★★★★★
-          </span>
-
         </div>
 
-        <blockquote>
-          “Bathroom cleaning was excellent.
-          Hard-water marks were gone and everything
-          looked fresh and hygienic.”
-        </blockquote>
+           <blockquote>
+  A well-maintained bathroom starts with careful attention
+  to surface condition, fixtures and regular hygiene routines.
+</blockquote>
+
 
         <div class="kb-review-author">
-
-          <div class="kb-review-avatar">
-            AP
-          </div>
-
+          <div class="kb-review-avatar">02</div>
           <div>
-            <strong>Ankit P.</strong>
-            <span>Bathroom Cleaning</span>
+            <strong>Bathroom Care</strong>
+            <span>Bathroom Deep Cleaning</span>
           </div>
-
         </div>
 
       </article>
-
-
-      <!-- REVIEW 3 -->
 
       <article class="kb-review review-dark">
 
         <div class="kb-review-top">
-
           <span class="kb-review-number">03</span>
-
-          <span class="kb-review-stars">
-            ★★★★★
-          </span>
-
         </div>
 
         <blockquote>
-          “The team arrived on time and did a very
-          detailed job. My chimney and kitchen sink
-          are finally spotless.”
-        </blockquote>
+  Regular chimney care helps manage grease accumulation
+  and keeps your cooking area ready for daily use.
+</blockquote>
 
         <div class="kb-review-author">
-
-          <div class="kb-review-avatar">
-            RM
-          </div>
-
+          <div class="kb-review-avatar">03</div>
           <div>
-            <strong>Rohit M.</strong>
-            <span>Chimney & Sink Cleaning</span>
+            <strong>Chimney Care</strong>
+            <span>Chimney Deep Cleaning</span>
           </div>
-
         </div>
 
       </article>
 
-
-      <!-- REVIEW 4 -->
-
       <article class="kb-review">
 
         <div class="kb-review-top">
-
           <span class="kb-review-number">04</span>
-
-          <span class="kb-review-stars">
-            ★★★★★
-          </span>
-
         </div>
 
         <blockquote>
-          “Very neat work and polite professionals.
-          The tile cleaning made a huge difference
-          to the bathroom.”
-        </blockquote>
+  From frequently used sinks to tiled surfaces,
+  detailed care helps maintain a neat and comfortable home.
+</blockquote>
 
         <div class="kb-review-author">
-
-          <div class="kb-review-avatar">
-            NG
-          </div>
-
+          <div class="kb-review-avatar">04</div>
           <div>
-            <strong>Neha G.</strong>
-            <span>Tile & Grout Cleaning</span>
+            <strong>Surface Care</strong>
+            <span>Tile &amp; Sink Cleaning</span>
           </div>
-
         </div>
 
       </article>
 
     </div>
 
+  </div>
+</section>
 
-    <!-- BOTTOM RATING -->
 
-    <div class="kb-reviews-rating">
+<!-- =========================================
+     TRANSPARENT RATE CARD & FAQS
+========================================= -->
 
-      <div class="kb-rating-score">
-        <strong>4.9</strong>
-        <span>/ 5</span>
-      </div>
+<section class="kb-pricing-faq-section">
 
-      <div class="kb-rating-stars">
-        ★★★★★
-      </div>
+  <div class="kb-pf-container">
+
+    <div class="kb-pf-header">
+
+      <span class="kb-pf-badge">
+        TRANSPARENT PRICING
+      </span>
+
+      <h2>
+        Kitchen &amp; Bathroom Cleaning Packages in Bengaluru
+      </h2>
 
       <p>
-        Trusted by thousands of customers
+        Cleaning services available across Hoodi, Whitefield,
+        KR Puram, Marathahalli and East Bengaluru.
       </p>
+
+    </div>
+
+    <div class="kb-rate-grid">
+
+      <div class="kb-rate-card">
+
+        <span class="rate-tag">POPULAR SERVICE</span>
+
+        <h3>Bathroom Deep Cleaning</h3>
+
+        <div class="rate-price">
+          ₹499 <span>/ bathroom</span>
+        </div>
+
+        <ul>
+          <li>✓ Hard-water scale and soap residue cleaning</li>
+          <li>✓ Tile, grout, WC and washbasin cleaning</li>
+          <li>✓ Mirror, exhaust and tap cleaning</li>
+        </ul>
+
+        <button type="button"
+          (click)="openBooking('Bathroom Deep Cleaning', '₹499')"
+          class="rate-book-btn">
+          Book Bathroom Clean →
+        </button>
+
+      </div>
+
+      <div class="kb-rate-card featured-rate">
+
+        <span class="rate-tag">BEST VALUE</span>
+
+        <h3>Kitchen Deep Cleaning</h3>
+
+        <div class="rate-price">
+          ₹999 <span>/ kitchen</span>
+        </div>
+
+        <ul>
+          <li>✓ Oil and grease removal from accessible surfaces</li>
+          <li>✓ Exterior cabinet, sink and countertop cleaning</li>
+          <li>✓ Chimney exterior and mesh filter cleaning</li>
+        </ul>
+
+        <button type="button"
+          (click)="openBooking('Kitchen Deep Cleaning', '₹999')"
+          class="rate-book-btn">
+          Book Kitchen Clean →
+        </button>
+
+      </div>
+
+      <div class="kb-rate-card">
+
+        <span class="rate-tag">MOVE-IN / MOVE-OUT</span>
+
+        <h3>Full 2BHK Deep Cleaning</h3>
+
+        <div class="rate-price">
+          ₹2,499 <span>/ full home</span>
+        </div>
+
+        <ul>
+          <li>✓ Kitchen and 2 bathrooms cleaning</li>
+          <li>✓ Bedroom, hall, balcony and window track cleaning</li>
+          <li>✓ Floor cleaning and detailed home care</li>
+        </ul>
+
+        <button type="button"
+          (click)="openBooking('Full 2BHK Deep Cleaning', '₹2,499')"
+          class="rate-book-btn">
+          Book Full 2BHK Clean →
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <!-- FAQ -->
+    <div class="kb-faq-box">
+
+      <h3>Frequently Asked Questions</h3>
+
+      <div class="kb-faq-item">
+
+        <strong>
+          1. Do you remove hard-water stains from bathroom taps and glass?
+        </strong>
+
+        <p>
+          We provide suitable cleaning treatments for hard-water
+          marks and soap residue on compatible bathroom surfaces.
+          Results may vary depending on the age and severity of stains.
+        </p>
+
+      </div>
+
+      <div class="kb-faq-item">
+
+        <strong>
+          2. How long does kitchen and bathroom deep cleaning take?
+        </strong>
+
+        <p>
+          Cleaning time depends on the size of the area,
+          condition of the surfaces and scope of work.
+          The estimated service duration can be confirmed
+          during booking.
+        </p>
+
+      </div>
+
+      <div class="kb-faq-item">
+
+        <strong>
+          3. Do we need to provide cleaning liquids or equipment?
+        </strong>
+
+        <p>
+          Please confirm equipment and cleaning material
+          availability at the time of booking. Our team can
+          share the service requirements before scheduling.
+        </p>
+
+      </div>
+
+      <div class="kb-faq-item">
+
+        <strong>
+          4. Which areas in Bengaluru do you serve?
+        </strong>
+
+        <p>
+          Our listed service areas include Hoodi, Whitefield,
+          KR Puram, Marathahalli and Mahadevapura.
+          Contact us to confirm availability at your location.
+        </p>
+
+      </div>
+
+      <div class="kb-faq-item">
+
+        <strong>
+          5. How can I book kitchen or bathroom cleaning?
+        </strong>
+
+        <p>
+          Click any Book a Service button, enter your contact
+          details and preferred service location, and submit
+          your booking request through WhatsApp.
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
+<!-- =========================================
+     SINGLE BOOKING POPUP MODAL
+========================================= -->
+
+<div
+  class="kb-booking-overlay"
+  *ngIf="isBookingOpen"
+  (click)="closeBooking()">
+
+  <div
+    class="kb-booking-modal"
+    (click)="$event.stopPropagation()">
+
+    <!-- MODAL HEADER -->
+
+    <div class="kb-modal-top">
+
+      <div>
+
+        <span class="kb-modal-badge">
+          BENGALURU SERVICE BOOKING
+        </span>
+
+        <h3>{{ bookingData.serviceName }}</h3>
+
+        <p class="kb-modal-price">
+          Package Rate:
+          <strong>{{ bookingData.price }}</strong>
+        </p>
+
+      </div>
+
+      <button
+        type="button"
+        class="kb-modal-close"
+        aria-label="Close booking popup"
+        (click)="closeBooking()">
+        ×
+      </button>
+
+    </div>
+
+
+    <!-- BOOKING FORM -->
+
+    <div
+      class="kb-modal-form"
+      *ngIf="!bookingSubmitted">
+
+      <label for="kbCustomerName">Full Name *</label>
+
+      <input
+        id="kbCustomerName"
+        type="text"
+        name="customerName"
+        [(ngModel)]="bookingData.customerName"
+        placeholder="Enter your name"
+        autocomplete="name"
+        maxlength="80"
+        required>
+
+
+      <label for="kbCustomerPhone">
+        Mobile / WhatsApp Number *
+      </label>
+
+      <input
+        id="kbCustomerPhone"
+        type="tel"
+        name="phone"
+        [(ngModel)]="bookingData.phone"
+        placeholder="Enter 10-digit mobile number"
+        autocomplete="tel"
+        inputmode="numeric"
+        maxlength="10"
+        pattern="[6-9][0-9]{9}"
+        required>
+
+
+      <label for="kbCustomerArea">
+        Locality / Area in Bengaluru *
+      </label>
+
+      <select
+        id="kbCustomerArea"
+        name="area"
+        [(ngModel)]="bookingData.area"
+        required>
+
+        <option value="Hoodi, Bengaluru">
+          Hoodi, Bengaluru
+        </option>
+
+        <option value="Whitefield, Bengaluru">
+          Whitefield, Bengaluru
+        </option>
+
+        <option value="KR Puram, Bengaluru">
+          KR Puram, Bengaluru
+        </option>
+
+        <option value="Marathahalli, Bengaluru">
+          Marathahalli, Bengaluru
+        </option>
+
+        <option value="Mahadevapura, Bengaluru">
+          Mahadevapura, Bengaluru
+        </option>
+
+        <option value="Other Bengaluru Location">
+          Other Bengaluru Location
+        </option>
+
+      </select>
+
+
+      <label for="kbPreferredSlot">
+        When Do You Need Cleaning?
+      </label>
+
+      <select
+        id="kbPreferredSlot"
+        name="preferredSlot"
+        [(ngModel)]="bookingData.preferredSlot">
+
+        <option value="Today (Express Slot)">
+          Today (Express Slot)
+        </option>
+
+        <option value="Tomorrow Morning (9 AM - 1 PM)">
+          Tomorrow Morning (9 AM - 1 PM)
+        </option>
+
+        <option value="Tomorrow Afternoon (2 PM - 6 PM)">
+          Tomorrow Afternoon (2 PM - 6 PM)
+        </option>
+
+        <option value="This Weekend">
+          This Weekend
+        </option>
+
+      </select>
+
+
+      <button
+        type="button"
+        class="kb-confirm-btn"
+        (click)="confirmBooking()">
+
+        <i class="bi bi-whatsapp"></i>
+        Confirm &amp; Send on WhatsApp
+
+      </button>
+
+    </div>
+
+
+    <!-- SUCCESS MESSAGE -->
+
+    <div
+      class="kb-modal-success"
+      *ngIf="bookingSubmitted">
+
+      <div class="success-check">✓</div>
+
+      <h4>Booking Request Ready!</h4>
+
+      <p>
+        Thank you,
+        <strong>{{ bookingData.customerName }}</strong>!
+        Your booking request is ready.
+      </p>
+
+      <p>
+        If WhatsApp did not open automatically,
+        use the button below.
+      </p>
+
+      <a
+        [href]="'https://whatsapp.com' + getWhatsAppMessage()"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="kb-confirm-btn"
+        style="text-decoration: none; margin-bottom: 8px;">
+
+        <i class="bi bi-whatsapp"></i>
+        Open WhatsApp &amp; Send
+
+      </a>
+
+      <button
+        type="button"
+        class="kb-modern-text-btn"
+        (click)="closeBooking()"
+        style="width: 100%; justify-content: center; padding: 10px; border-radius: 10px;">
+
+        Close
+
+      </button>
 
     </div>
 
   </div>
 
-</section>
+</div>
