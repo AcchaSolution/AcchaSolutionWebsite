@@ -206,20 +206,20 @@ if (this.propertiesRequest$) {
   return this.propertiesRequest$;
 }
 
-try {
-  const savedCache = sessionStorage.getItem(
-    'accha_home_properties_cache'
-  );
+if (typeof sessionStorage !== 'undefined') {
+  try {
+    const savedCache = sessionStorage.getItem(
+      'accha_home_properties_cache'
+    );
 
-  if (savedCache) {
-    this.propertiesCache = JSON.parse(savedCache);
-    return of(this.propertiesCache);
+    if (savedCache) {
+      this.propertiesCache = JSON.parse(savedCache);
+      return of(this.propertiesCache);
+    }
+  } catch (error) {
+    console.warn('Home property cache unavailable:', error);
   }
-} catch (error) {
-  console.warn('Home property cache unavailable:', error);
 }
-
-
 
   this.propertiesRequest$ = this.http
     .get<any>(`${this.API_URL}/home`)
@@ -349,64 +349,53 @@ invalidateHomePropertiesCache(): void {
   // =========================================================
   // GET BY PERMALINK
   // =========================================================
+// =========================================================
+// GET BY TYPE + PERMALINK
+// =========================================================
 
-  getPropertyByPermalink(
-    permalink: string
-  ): Observable<any> {
+getPropertyByPermalink(
+  permalink: string,
+  type?: string
+): Observable<any> {
 
-    const slug =
-      this.extractSlug(
-        permalink
-      );
+  const slug = this.extractSlug(permalink);
 
+  const typeSlug = String(type || '')
+    .trim()
+    .toLowerCase();
 
-    console.log(
-      '🔗 GET PROPERTY BY SLUG:',
-      slug
+  console.log(
+    '🔗 GET PROPERTY BY TYPE + SLUG:',
+    typeSlug,
+    slug
+  );
+
+  const url = typeSlug
+    ? `${this.API_URL}/permalink/${encodeURIComponent(typeSlug)}/${encodeURIComponent(slug)}`
+    : `${this.API_URL}/permalink/${encodeURIComponent(slug)}`;
+
+  return this.http
+    .get<any>(url)
+    .pipe(
+      map(response => {
+
+        console.log(
+          '📦 PERMALINK RESPONSE:',
+          response
+        );
+
+        if (response?.property) {
+          return response.property;
+        }
+
+        if (response?.data) {
+          return response.data;
+        }
+
+        return response;
+      })
     );
-
-
-    return this.http
-
-      .get<any>(
-        `${this.API_URL}/permalink/${encodeURIComponent(slug)}`
-      )
-
-      .pipe(
-
-        map(response => {
-
-          console.log(
-            '📦 PERMALINK RESPONSE:',
-            response
-          );
-
-
-          if (
-            response?.property
-          ) {
-
-            return response.property;
-
-          }
-
-
-          if (
-            response?.data
-          ) {
-
-            return response.data;
-
-          }
-
-
-          return response;
-
-        })
-
-      );
-
-  }
+}
 
 
   incrementPropertyView(id: string): Observable<any> {

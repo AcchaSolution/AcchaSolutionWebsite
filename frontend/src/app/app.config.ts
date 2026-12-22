@@ -89,9 +89,9 @@ import {
   AgentDetailComponent
 } from './agent-detail/agent-detail.component';
 
-import {
-  AddPropertyFormComponent
-} from './add-property-form/add-property-form.component';
+// import {
+//   AddPropertyFormComponent
+// } from './add-property-form/add-property-form.component';
 
 import {
   PendingApprovalComponent
@@ -178,7 +178,8 @@ import {
 import {
   enviroment
 } from '../enviroments/enviroment';
-import { PropertyComponent } from './property/property.component';
+// import { PropertyComponent } from './property/property.component';
+import { provideClientHydration } from '@angular/platform-browser';
 
 
 export const appConfig: ApplicationConfig = {
@@ -366,11 +367,12 @@ export const appConfig: ApplicationConfig = {
         },
 
 
-        {
-          path: 'add-property-form',
-          component: AddPropertyFormComponent
-        },
-
+{
+  path: 'add-property-form',
+  loadComponent: () =>
+    import('./add-property-form/add-property-form.component')
+      .then(m => m.AddPropertyFormComponent)
+},
 
         {
           path: 'my-properties',
@@ -421,11 +423,16 @@ export const appConfig: ApplicationConfig = {
         },
 
 
-        {
+        
+      {
+  path: 'property-details/:type/:permalink',
+  component: PropertyDetailsComponent
+},
+
+{
           path: 'project-details/:id',
           component: ProjectDetailsComponent
         },
-
 
         {
           path: 'project-ad',
@@ -542,7 +549,7 @@ export const appConfig: ApplicationConfig = {
         anchorScrolling: 'enabled'
       })
 
-    )
+    ), provideClientHydration()
 
   ]
 

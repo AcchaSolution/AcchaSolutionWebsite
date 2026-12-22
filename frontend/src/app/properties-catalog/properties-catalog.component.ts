@@ -1,3 +1,6 @@
+
+import { Title, Meta } from '@angular/platform-browser';
+
 import {
   Component,
   OnInit
@@ -129,18 +132,14 @@ isLoading: boolean = true;
   // =========================================================
   // CONSTRUCTOR
   // =========================================================
-
-  constructor(
-
-    private route: ActivatedRoute,
-
-    private propService: PropertyService,
-
-    private fb: FormBuilder,
-      private router: Router
-
-
-  ) {}
+constructor(
+  private route: ActivatedRoute,
+  private propService: PropertyService,
+  private fb: FormBuilder,
+  private router: Router,
+  private titleService: Title,
+  private metaService: Meta
+) {}
 
 
   // =========================================================
@@ -225,34 +224,38 @@ isLoading: boolean = true;
             .trim()
             .toLowerCase();
 
-
-        if (mode === 'rent') {
-
-          this.pageTitle =
-            'Properties For Rent';
-
-        }
-
-        else if (mode === 'commercial') {
-
-          this.pageTitle =
-            'Commercial Properties';
-
-        }
-
-        else if (mode === 'all') {
-
-          this.pageTitle =
-            'All Properties';
-
-        }
-
-        else {
-
-          this.pageTitle =
-            'Properties For Sale';
-
-        }
+if (mode === 'rent') {
+  this.pageTitle = 'Flats & Houses for Rent in Bengaluru (Zero-Brokerage Options)';
+  this.titleService.setTitle('Flats & Houses for Rent in Bengaluru | Hoodi, Whitefield – AcchaSolution');
+  this.metaService.updateTag({
+    name: 'description',
+    content: 'Find 1BHK, 2BHK, 3BHK flats and gated society houses for rent in Hoodi, Whitefield & East Bengaluru with move-in deep cleaning & rent agreement support.'
+  });
+}
+else if (mode === 'commercial') {
+  this.pageTitle = 'Commercial Properties & Office Spaces in Bengaluru';
+  this.titleService.setTitle('Commercial Properties & Office Spaces in Bengaluru – AcchaSolution');
+  this.metaService.updateTag({
+    name: 'description',
+    content: 'Verified commercial shops, showrooms, and office spaces for sale or rent in Hoodi, Whitefield, and Bengaluru.'
+  });
+}
+else if (mode === 'all') {
+  this.pageTitle = 'All Verified Properties in Bengaluru';
+  this.titleService.setTitle('All Verified Properties for Sale & Rent in Bengaluru – AcchaSolution');
+  this.metaService.updateTag({
+    name: 'description',
+    content: 'Browse all verified flats, plots, villas, and commercial properties in Hoodi, Whitefield, KR Puram, and Marathahalli.'
+  });
+}
+else {
+  this.pageTitle = 'Verified Properties & Flats for Sale in Bengaluru';
+  this.titleService.setTitle('Flats & Properties for Sale in Bengaluru | Hoodi, Whitefield – AcchaSolution');
+  this.metaService.updateTag({
+    name: 'description',
+    content: 'Explore A-Khata & e-Khata verified flats, villas, and plots for sale in Hoodi, Whitefield, KR Puram, and Marathahalli with home loan & legal support.'
+  });
+}
 
 
         // ===================================================
@@ -1396,7 +1399,7 @@ openPropertyDetails(
   }
 
   if (!property) {
-    console.warn('❌ Property data not found');
+    console.warn('Property data not found');
     return;
   }
 
@@ -1406,7 +1409,7 @@ openPropertyDetails(
     '';
 
   if (!propertyName.trim()) {
-    console.warn('❌ Property name not found');
+    console.warn('Property name not found');
     return;
   }
 
@@ -1416,18 +1419,18 @@ openPropertyDetails(
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '');
 
-  if (!slug) {
-    console.warn('❌ Unable to create property slug');
-    return;
-  }
+  const type = String(property.type || '')
+    .trim()
+    .toLowerCase();
 
-  console.log(
-    '➡️ Opening Property Details:',
-    slug
-  );
+  const typeSlug = type.includes('rent')
+    ? 'rent'
+    : type.includes('commercial')
+      ? 'commercial'
+      : 'sale';
 
   this.router.navigate(
-    ['/property-details', slug],
+    ['/property-details', typeSlug, slug],
     {
       state: {
         property: property
@@ -1435,4 +1438,5 @@ openPropertyDetails(
     }
   );
 }
+
 }

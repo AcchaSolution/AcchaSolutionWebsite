@@ -79,95 +79,54 @@ export class PropertyDetailsComponent
 
 
   // =========================================================
-  // INIT
-  // =========================================================
+// INIT
+// =========================================================
 
-  ngOnInit(): void {
+ngOnInit(): void {
 
-    this.route.paramMap.subscribe(
-      params => {
+  this.route.paramMap.subscribe(params => {
 
-        const value =
-          params.get('permalink') ||
-          params.get('id');
+    const type = params.get('type');
 
+    const value =
+      params.get('permalink') ||
+      params.get('id');
 
-        console.log(
-          '🔎 PROPERTY DETAILS ROUTE VALUE:',
-          value
-        );
-
-
-        // ===================================================
-        // NOTHING FOUND
-        // ===================================================
-
-        if (!value) {
-
-          this.propertyData = null;
-
-          this.errorMessage =
-            'Property ID or permalink not found.';
-
-          this.isLoading = false;
-
-          return;
-
-        }
-
-
-        // ===================================================
-        // CHECK MONGODB OBJECT ID
-        // ===================================================
-
-        const isMongoId =
-          /^[a-f\d]{24}$/i.test(value);
-
-
-        // ===================================================
-        // OLD ID URL
-        // Example:
-        // /property-details/6aabb0f1ea3fc368c42768da
-        // ===================================================
-
-        if (isMongoId) {
-
-          console.log(
-            '🆔 MongoDB ID detected:',
-            value
-          );
-
-
-          this.loadPropertyById(
-            value
-          );
-
-
-          return;
-
-        }
-
-
-        // ===================================================
-        // NEW SEO PROPERTY URL
-        // Example:
-        // /property-details/gopalan-millennium-habitat
-        // ===================================================
-
-        console.log(
-          '🔗 Property slug detected:',
-          value
-        );
-
-
-        this.loadPropertyByPermalink(
-          value
-        );
-
+    console.log(
+      '🔎 PROPERTY DETAILS ROUTE:',
+      {
+        type,
+        value
       }
     );
 
-  }
+    if (!value) {
+
+      this.propertyData = null;
+
+      this.errorMessage =
+        'Property ID or permalink not found.';
+
+      this.isLoading = false;
+
+      return;
+    }
+
+    const isMongoId =
+      /^[a-f\d]{24}$/i.test(value);
+
+    if (isMongoId) {
+
+      this.loadPropertyById(value);
+
+      return;
+    }
+
+    this.loadPropertyByPermalink(value, type || undefined);
+
+  });
+
+}
 
 
   // =========================================================
@@ -334,10 +293,11 @@ export class PropertyDetailsComponent
   // LOAD PROPERTY BY PERMALINK
   // =========================================================
 
-  private loadPropertyByPermalink(
-    slug: string
-  ): void {
-
+private loadPropertyByPermalink(
+  slug: string,
+  type?: string
+): void {
+  
     this.isLoading = true;
 
     this.errorMessage = '';
@@ -354,7 +314,10 @@ export class PropertyDetailsComponent
 
 
     this.propService
-      .getPropertyByPermalink(slug)
+.getPropertyByPermalink(
+  slug,
+  this.route.snapshot.paramMap.get('type') || undefined
+)
       .subscribe({
 
         next: (property) => {

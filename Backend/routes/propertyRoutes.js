@@ -786,40 +786,59 @@ router.get('/id/:id', async (req, res) => {
 
 
 // =====================================================
-// GET PROPERTY BY PERMALINK
-// GET /api/properties/permalink/:slug
-// Returns COMPLETE property details
+// GET PROPERTY BY TYPE + PERMALINK
+// GET /api/properties/permalink/:type/:slug
+// Legacy: /api/properties/permalink/:slug
 // =====================================================
 
 router.get(
-  '/permalink/:slug',
+  '/permalink/:type/:slug',
   async (req, res) => {
+
+    const requestedType = String(
+      req.params.type || ''
+    ).trim().toLowerCase();
 
     const requestedSlug = decodeURIComponent(
       req.params.slug || ''
-    )
-      .trim()
-      .toLowerCase();
+    ).trim().toLowerCase();
 
     console.log(
-      '🔗 GET PROPERTY BY PERMALINK:',
+      '🔗 GET PROPERTY BY TYPE + PERMALINK:',
+      requestedType,
       requestedSlug
     );
 
     try {
 
-      // Step 1: Find matching permalink.
-      // Keep existing URL/slug normalization logic.
       const properties = await Property.find({})
         .select({
           _id: 1,
-          permalink: 1
+          permalink: 1,
+          type: 1
         })
         .lean();
 
       const matchedProperty = properties.find((item) => {
 
         if (!item.permalink) {
+          return false;
+        }
+
+        const savedType = String(
+          item.type || ''
+        ).trim().toLowerCase();
+
+        const typeMatches =
+          requestedType === 'commercial'
+            ? savedType.includes('commercial')
+            : requestedType === 'rent'
+              ? savedType.includes('rent')
+              : requestedType === 'sale'
+                ? savedType.includes('sale')
+                : false;
+
+        if (!typeMatches) {
           return false;
         }
 
@@ -853,54 +872,34 @@ router.get(
         return savedSlug === requestedSlug;
       });
 
-      // Step 2: Handle missing permalink.
       if (!matchedProperty) {
-
-        console.log(
-          '❌ PERMALINK NOT FOUND:',
-          requestedSlug
-        );
 
         return res.status(404).json({
           success: false,
           message: 'Property not found.',
+          requestedType,
           requestedSlug
         });
       }
 
-      // Step 3: Fetch the COMPLETE property document.
       const fullProperty = await Property.findById(
         matchedProperty._id
       ).lean();
 
       if (!fullProperty) {
 
-        console.log(
-          '❌ FULL PROPERTY DOCUMENT NOT FOUND:',
-          matchedProperty._id
-        );
-
         return res.status(404).json({
           success: false,
-          message: 'Property not found.',
-          requestedSlug
+          message: 'Property not found.'
         });
       }
 
       console.log(
-        '✅ FULL PERMALINK PROPERTY FOUND:',
-        {
-          id: fullProperty._id,
-          name: fullProperty.name,
-          hasGallery: Array.isArray(fullProperty.gallery),
-          galleryCount: fullProperty.gallery?.length || 0,
-          hasDescription: Boolean(fullProperty.description),
-          postedByName: fullProperty.postedByName || '',
-          postedByEmail: fullProperty.postedByEmail || ''
-        }
+        '✅ TYPE-WISE PROPERTY FOUND:',
+        fullProperty.name,
+        fullProperty.type
       );
 
-      // Step 4: Return the complete property.
       return res.status(200).json({
         success: true,
         property: fullProperty
@@ -909,7 +908,7 @@ router.get(
     } catch (error) {
 
       console.error(
-        '❌ GET PROPERTY BY PERMALINK ERROR:',
+        '❌ TYPE-WISE PERMALINK ERROR:',
         error
       );
 
@@ -923,6 +922,91 @@ router.get(
   }
 );
 
+
+// =====================================================
+// LEGACY GET PROPERTY BY PERMALINK
+// GET /api/properties/permalink/:slug
+// =====================================================
+
+router.get(
+  '/permalink/:slug',
+  async (req, res) => {
+
+    const requestedSlug = decodeURIComponent(
+      req.params.slug || ''
+    ).trim().toLowerCase();
+
+    try {
+
+      const properties = await Property.find({})
+        .select({
+          _id: 1,
+          permalink: 1
+        })
+        .lean();
+
+      const matchedProperty = properties.find((item) => {
+
+        if (!item.permalink) return false;
+
+        let savedSlug = '';
+
+        try {
+          const raw = String(item.permalink).trim();
+
+          savedSlug =
+            raw.startsWith('http://') ||
+            raw.startsWith('https://')
+              ? new URL(raw).pathname
+              : raw;
+
+        } catch {
+          savedSlug = String(item.permalink);
+        }
+
+        savedSlug = savedSlug
+          .split('?')[0]
+          .split('#')[0]
+          .replace(/^\/+/, '')
+          .replace(/^properties\//i, '')
+          .replace(/\/+$/, '')
+          .trim()
+          .toLowerCase();
+
+        return savedSlug === requestedSlug;
+      });
+
+      if (!matchedProperty) {
+        return res.status(404).json({
+          success: false,
+          message: 'Property not found.'
+        });
+      }
+
+      const fullProperty = await Property.findById(
+        matchedProperty._id
+      ).lean();
+
+      return res.status(200).json({
+        success: true,
+        property: fullProperty
+      });
+
+    } catch (error) {
+
+      console.error(
+        '❌ LEGACY PERMALINK ERROR:',
+        error
+      );
+
+      return res.status(500).json({
+        success: false,
+        message: 'Failed to find property.'
+      });
+
+    }
+  }
+);
 
 // =====================================================
 // UPDATE PROPERTY STATUS
